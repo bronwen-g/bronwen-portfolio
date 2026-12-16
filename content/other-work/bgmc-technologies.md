@@ -2,18 +2,18 @@
 title: "BGMC Technologies"
 category: "Start-up"
 subject: "Applied Artificial Intelligence"
-description: "I work with developers to build AI tools for BGMC Technologies and turn ideas into mock-ups using Codex and Claude Code."
+description: "I come up with ideas for AI tools at BGMC Technologies and work with developers to build them."
 featured: false
 tags: [Product development, Automation, Sales]
 ---
 
-## Building tools for BGMC
+## Developing ideas with SMEs
 
-I use Codex and Claude Code to mock up ideas for BGMC’s tools. I work with developers to build them and explain technical decisions in plain English to people without a software background.
+I talk to SMEs about the tasks that take up their time. I look for steps they repeat or information they have to enter more than once, then come up with ideas for tools that could simplify the work.
 
-## Working with clients
+## Working with developers
 
-I talk to SMEs about the tasks that take up their time. I use visuals to show clients how a proposed tool would fit into their workflow and invite them to suggest changes before we build it.
+I use Codex and Claude Code to turn my ideas into mock-ups. I walk developers through each one, explaining the problem, what the user needs to do and how the tool should respond. I also show clients the mock-ups and explain the technical options in plain English so they can suggest changes before we build.
 
 ## Marketing and sales
 

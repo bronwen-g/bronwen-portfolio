@@ -1,8 +1,8 @@
 [BGMC Technologies](https://bgmc-technologies.co.uk/)
 
-I work with developers to build tools for BGMC Technologies. I also meet with SMEs to understand their day-to-day operations and explain technical options in plain English.
+I talk to SMEs about time-consuming tasks and come up with ideas for AI tools that BGMC Technologies could build.
 
-I use Codex and Claude Code to create mock-ups and visuals so clients can see how a proposed AI tool would fit into their workflow.
+I use Codex and Claude Code to create mock-ups, then walk developers through my ideas and explain how each tool should work. I also explain technical choices to clients in plain English.
 
 I run AI-powered advertising campaigns and automate social media and email outreach. I’ve sent over 1,000 cold emails. I also meet prospective clients through networking, guide the sales team and help close deals.
 
