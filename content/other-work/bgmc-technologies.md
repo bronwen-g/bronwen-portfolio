@@ -13,7 +13,7 @@ I use Codex and Claude Code to mock up ideas for BGMC’s tools. I work with dev
 
 ## Working with clients
 
-I talk to events companies and health clinics about the tasks that take up their time. I use visuals to show clients how a proposed tool would fit into their workflow and invite them to suggest changes before we build it.
+I talk to SMEs about the tasks that take up their time. I use visuals to show clients how a proposed tool would fit into their workflow and invite them to suggest changes before we build it.
 
 ## Marketing and sales
 
