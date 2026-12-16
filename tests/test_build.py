@@ -13,7 +13,9 @@ class StaticBuildTests(unittest.TestCase):
             root = Path(temporary_directory)
             (root / "content" / "academic-papers").mkdir(parents=True)
             (root / "content" / "other-work").mkdir(parents=True)
-            (root / "assets").mkdir()
+            portrait = root / "assets" / "portrait" / "My #1 Photo.JPG"
+            portrait.parent.mkdir(parents=True)
+            portrait.write_bytes(b"test portrait")
             (root / "profile").mkdir()
             (root / "index.html").write_text("<title>Portfolio — Your Name</title>__SITE_BASE__", encoding="utf-8")
             (root / "detail-template.html").write_text(
@@ -55,6 +57,8 @@ class StaticBuildTests(unittest.TestCase):
             output = root / "dist"
             data = json.loads((output / "data" / "portfolio.json").read_text(encoding="utf-8"))
             self.assertEqual({entry["title"] for entry in data["entries"]}, {"Field notes", "Reading list", "Another field notes entry"})
+            self.assertEqual(data["profile"]["headshot"], "assets/portrait/My%20%231%20Photo.JPG")
+            self.assertEqual((output / portrait.relative_to(root)).read_bytes(), portrait.read_bytes())
             paper_entry = next(entry for entry in data["entries"] if entry["title"] == "Field notes")
             self.assertEqual(paper_entry["reader_url"], paper_entry["file_url"])
             self.assertTrue(paper_entry["featured"])

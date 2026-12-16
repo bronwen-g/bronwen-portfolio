@@ -381,10 +381,15 @@ def main() -> None:
             rendered = markdown_html(body)
             if rendered:
                 profile_sections[section] = rendered
+    if not profile.get("headshot"):
+        portraits = [p for p in (ROOT / "assets" / "portrait").glob("*")
+                     if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}]
+        if len(portraits) == 1:
+            profile["headshot"] = public_path(portraits[0])
     for key in ("headshot", "cv", "social_image"):
         asset = resolve_file(str(profile.get(key) or ""))
         if asset:
-            profile[key] = public_path(asset)
+            profile[key] = quote(public_path(asset)) if key == "headshot" else public_path(asset)
             published_sources.add(asset)
     if not profile.get("social_image"):
         social_card = ROOT / "assets" / "social-card.svg"

@@ -23,6 +23,8 @@ To add your biography, replace the prompts in `profile/about.md`. Add education,
 
 ## Add a profile picture or CV
 
+The simplest option is to [upload a single portrait](https://github.com/bronwen-g/bronwen-portfolio/upload/main/assets/portrait) as JPG, PNG or WebP. Leave the headshot setting empty for automatic detection. To specify an image or add a CV, follow these steps.
+
 1. Open `assets/images/` or `assets/documents/`, then choose **Add file → Upload files**.
 2. Upload a small, web-optimised portrait such as `assets/images/portrait.jpg`. Put your CV in `assets/documents/cv.pdf`.
 3. Set `"headshot": "assets/images/portrait.jpg"` and `"headshot_alt": "Portrait of Your Name"` in `profile/profile.json`.
