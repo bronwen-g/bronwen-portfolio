@@ -1,11 +1,9 @@
 **King’s College London**
 
-MSc Applied Artificial Intelligence
-
-Unconditional offer for part-time online study
+MSc Applied Artificial Intelligence · Unconditional offer ·
+Part-time, online
 
 **University of Manchester**
 
-First-class BA (Hons) History
-
-Specialism in Modern Economic History
+BA (Hons) History · First Class ·
+Modern Economic History
