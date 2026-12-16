@@ -20,15 +20,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="__SITE_BASE__styles.css">
+    <link rel="stylesheet" href="__SITE_BASE__styles.css?v=bgmc1">
     <script>window.SITE_BASE = "__SITE_BASE__";</script>
-    <script defer src="__SITE_BASE__app.js"></script>
+    <script defer src="__SITE_BASE__app.js?v=bgmc1"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="wordmark" data-home href="__SITE_BASE__">BRONWEN<span> / </span>GOODSMITH</a>
       <nav aria-label="Main navigation">
+        <a class="bgmc-tab" href="__SITE_BASE__work/bgmc-technologies/">BGMC Technologies</a>
         <a href="__SITE_BASE__#work">Selected work</a>
         <a href="__SITE_BASE__#about">About</a>
         <a href="__SITE_BASE__#contact">Contact</a>
@@ -65,9 +66,9 @@
       <section class="content-section work-section" id="work">
         <div class="section-heading">
           <div><p class="eyebrow">01 / THE ARCHIVE</p><h2>Selected work</h2></div>
-          <p class="section-note">My start-up, dissertation, articles and podcast.</p>
+          <p class="section-note">My start-ups, dissertation, articles and podcast.</p>
         </div>
-        <div class="archive-tools">
+        <div class="archive-tools" hidden>
           <label class="search-wrap"><span class="sr-only">Search all published work</span><input id="work-search" type="search" placeholder="Search the archive…" autocomplete="off"></label>
           <label class="filter-label">Subject <select id="subject-filter"><option value="">All subjects</option></select></label>
           <label class="filter-label">Year <select id="year-filter"><option value="">All years</option></select></label>

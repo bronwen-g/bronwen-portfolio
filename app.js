@@ -53,7 +53,7 @@
   };
 
   async function load() {
-    const response = await fetch(`${base}data/portfolio.json`);
+    const response = await fetch(`${base}data/portfolio.json?v=bgmc1`);
     if (!response.ok) throw new Error(`Portfolio data could not be loaded (${response.status}).`);
     const data = await response.json();
     if (document.querySelector("#detail-page")) renderDetail(data);
@@ -151,11 +151,11 @@
   function renderHome(data) {
     setProfile(data);
     const entries = Array.isArray(data.entries) ? data.entries : [];
-    document.querySelector(".archive-tools").hidden = entries.length <= 4;
+    document.querySelector(".archive-tools").hidden = entries.length <= 5;
     const latestSection = document.querySelector("#latest-section");
     const latestHost = document.querySelector("#latest-work");
     const featuredBlock = document.querySelector("#featured-block");
-    if (latestSection && latestHost && entries.length > 4) {
+    if (latestSection && latestHost && entries.length > 5) {
       const latest = [...entries].sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title)).slice(0, 3);
       latest.forEach((entry) => latestHost.append(makeCard(entry)));
       latestSection.hidden = false;
