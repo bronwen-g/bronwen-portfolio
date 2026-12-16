@@ -2,19 +2,18 @@
 title: "BGMC Technologies"
 category: "Start-up"
 subject: "Applied Artificial Intelligence"
-description: "At my start-up, I work with developers, events companies and health clinics to find practical ways to use AI in everyday operations."
-featured: true
-order: 1
-tags: [AI consultancy, Automation, Sales]
+description: "I work with developers to build AI tools for BGMC Technologies and turn ideas into mock-ups using Codex and Claude Code."
+featured: false
+tags: [Product development, Automation, Sales]
 ---
 
-## Working with clients and developers
+## Building tools for BGMC
 
-I start by asking teams at events companies and health clinics which parts of their day take up too much time. I work with developers to explore where AI could help and explain the technical choices in plain English.
+I work alongside developers to build tools for my start-up. My role includes translating technical decisions into plain English for people without a software background.
 
-## Making ideas tangible
+## Working with clients
 
-I use Codex and Claude Code to create mock-ups and visuals of proposed AI tools. These give clients a way to see how a tool would fit into their daily work and tell us what they’d change before we build it.
+I talk to events companies and health clinics about the tasks that take up their time. I use Codex and Claude Code to create mock-ups and visuals so clients can see how a proposed tool would fit into their workflow and suggest changes before we build it.
 
 ## Marketing and sales
 

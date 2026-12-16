@@ -53,7 +53,7 @@
   };
 
   async function load() {
-    const response = await fetch(`${base}data/portfolio.json?v=bgmc1`);
+    const response = await fetch(`${base}data/portfolio.json?v=work2`);
     if (!response.ok) throw new Error(`Portfolio data could not be loaded (${response.status}).`);
     const data = await response.json();
     if (document.querySelector("#detail-page")) renderDetail(data);

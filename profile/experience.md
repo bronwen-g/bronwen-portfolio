@@ -1,6 +1,6 @@
 [BGMC Technologies](https://bgmc-technologies.co.uk/)
 
-I work with events companies and health clinics to identify where AI could improve their day-to-day operations. Working alongside developers, I explain technical choices in plain English so clients can decide what suits their teams.
+I work with developers to build tools for BGMC Technologies. I also meet with events companies and health clinics to understand their day-to-day operations and explain technical options in plain English.
 
 I use Codex and Claude Code to create mock-ups and visuals so clients can see how a proposed AI tool would fit into their workflow.
 
