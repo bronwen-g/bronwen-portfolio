@@ -3,7 +3,7 @@ title: "unisupport.ai"
 date: "2025–2026"
 category: "Start-up"
 subject: "Higher education"
-description: "I built an AI tenancy contract scanner to help students understand their agreements, with features tailored to international students."
+description: "I built an AI tenancy contract scanner with tailored support for international students. I discontinued it in early 2026 to focus on other projects."
 external_link: "https://youtu.be/kR6OC1mVbJU?is=FFhm9ELsvqyASJYd"
 tags: [Applied AI, Student housing, Beta testing]
 ---
