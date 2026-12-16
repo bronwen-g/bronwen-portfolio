@@ -12,4 +12,4 @@ I bring the same scrutiny to AI governance. When someone claims a system is safe
 
 Private tutoring has shaped how I approach entrepreneurship. I wanted to hear directly from students about the support they needed, so I worked with the University of Manchester Students’ Union to beta test unisupport.ai.
 
-I’m now building on my experience in Applied Artificial Intelligence. I’ve received an unconditional offer to study for an MSc in Applied Artificial Intelligence at King’s College London, part-time and online.
+I’ve received an unconditional offer from King’s College London. In January 2027, I’ll start my MSc in Applied Artificial Intelligence, studying part-time and online.

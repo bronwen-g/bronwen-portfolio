@@ -209,7 +209,7 @@ h1, h2, h3, p { margin-top: 0; }
 .site-header a:hover, .site-footer a:hover { color: #c9abff; }
 .hero { padding-block: 68px; background: linear-gradient(115deg, #faf9fd, #e7e1f8); }
 .hero h1 { max-width: 6em; }
-.hero-description { font-size: 16px; max-width: 26em; padding-right: 12px; }
+.hero-description { white-space: pre-line; font-size: 16px; max-width: 26em; padding-right: 12px; }
 .hero-portrait { width: min(385px, 31vw); justify-self: end; }
 .portrait-frame {
   inset: 0; overflow: hidden; border: none; border-radius: 50% 50% 3px 3px / 41% 41% 3px 3px;

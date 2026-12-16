@@ -1,7 +1,10 @@
 **King’s College London**
 
-MSc Applied Artificial Intelligence · Unconditional offer ·
-Part-time, online
+MSc Applied Artificial Intelligence
+
+Starting January 2027 · Part-time, online
+
+Unconditional offer
 
 **University of Manchester**
 
