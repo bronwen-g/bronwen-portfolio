@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <title>Manage archive — Academic Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./config.js"></script>
+    <script defer src="./admin.js"></script>
+  </head>
+  <body class="admin-page">
+    <header class="site-header">
+      <a class="wordmark" href="./">RESEARCH<span> / </span>PORTFOLIO</a>
+      <a class="admin-link" href="./">← Public site</a>
+    </header>
+    <main class="admin-main">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> PRIVATE WORKSPACE</p>
+      <h1 class="admin-title">Manage the<br><em>archive.</em></h1>
+      <p class="admin-intro">Sign in to add papers, talks, audio, and video to your public portfolio.</p>
+
+      <section class="admin-panel" id="login-panel">
+        <h2>Administrator sign in</h2>
+        <form id="login-form" class="form-grid">
+          <label>Email
+            <input name="email" type="email" autocomplete="username" required>
+          </label>
+          <label>Password
+            <input name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="button button-dark" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+
+      <section id="workspace" hidden>
+        <div class="workspace-bar">
+          <p>Signed in as <strong id="admin-email"></strong></p>
+          <button class="button button-quiet" id="sign-out" type="button">Sign out</button>
+        </div>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        <div class="admin-forms">
+          <section class="admin-panel">
+            <p class="eyebrow">01 / WRITTEN WORK</p>
+            <h2>Add a paper</h2>
+            <p class="form-help">The PDF is stored privately. Only its citation details appear on the public site.</p>
+            <form id="paper-form" class="form-grid">
+              <label>Paper title
+                <input name="title" maxlength="240" required>
+              </label>
+              <label>Authors
+                <input name="authors" maxlength="240" placeholder="Separate authors with commas" required>
+              </label>
+              <div class="field-row">
+                <label>Year
+                  <input name="year" type="number" min="1000" max="9999" required>
+                </label>
+                <label>Journal or venue
+                  <input name="venue" maxlength="180">
+                </label>
+              </div>
+              <label>Abstract
+                <textarea name="abstract" rows="5" maxlength="5000" required></textarea>
+              </label>
+              <label>DOI or public citation link <span class="optional">(optional)</span>
+                <input name="citation_url" type="url" placeholder="https://doi.org/…">
+              </label>
+              <label>Paper PDF <span class="optional">(private)</span>
+                <input name="file" type="file" accept="application/pdf,.pdf" required>
+              </label>
+              <button class="button button-dark" type="submit">Add paper <span aria-hidden="true">→</span></button>
+            </form>
+          </section>
+
+          <section class="admin-panel">
+            <p class="eyebrow">02 / LISTEN &amp; WATCH</p>
+            <h2>Add media</h2>
+            <p class="form-help">Audio and video are public and playable from the portfolio. Keep each file under 50 MB.</p>
+            <form id="media-form" class="form-grid">
+              <label>Title
+                <input name="title" maxlength="240" required>
+              </label>
+              <label>Description <span class="optional">(optional)</span>
+                <textarea name="description" rows="4" maxlength="2000"></textarea>
+              </label>
+              <label>Audio or video file
+                <input name="file" type="file" accept="audio/*,video/*" required>
+              </label>
+              <button class="button button-dark" type="submit">Add media <span aria-hidden="true">→</span></button>
+            </form>
+          </section>
+        </div>
+      </section>
+      <a class="back-link" href="./">← Back to the public portfolio</a>
+    </main>
+    <footer class="site-footer">
+      <a class="wordmark" href="./">RESEARCH<span> / </span>PORTFOLIO</a>
+      <span>ADMINISTRATOR ACCESS</span>
+    </footer>
+  </body>
+</html>
