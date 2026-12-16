@@ -1,10 +1,13 @@
 ---
 title: "The AI hype cycle"
-category: "Podcast"
+category: "Podcast & article"
 subject: "Artificial intelligence"
 date: "2026"
-description: "A 23-minute podcast about the gap between expectations for artificial intelligence and what the technology can deliver."
+description: "Can AI be both a speculative bubble and a lasting technological shift? Listen to the 23-minute episode or read the article."
+documents: ["assets/documents/ai-hype-cycles.pdf|Read the article (PDF)"]
 tags: [AI, Technology]
 ---
 
-What counts as evidence that a new technology is living up to its promise? This episode explores the rise of expectations around AI and the difficulty of judging its longer-term impact while the technology is still changing.
+## The AI Illusion: Navigating the Dual Reality of Hype and Technological Transition
+
+In this written version of the episode, I look at why we attribute human qualities to machines and how that shapes expectations for artificial intelligence. I also explore how to judge whether a system delivers measurable benefits in practice.

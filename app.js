@@ -287,9 +287,10 @@
       sidebar.append(tags(item.tags));
     }
     const actions = element("div", "detail-actions");
-    if (item.file_url) actions.append(link(`${base}${item.file_url}`, item.type === "academic-paper" ? "Download paper" : "Open attached file", "button button-dark"));
+    if (item.file_url && item.type !== "podcast") actions.append(link(`${base}${item.file_url}`, item.type === "academic-paper" ? "Download paper" : "Open attached file", "button button-dark"));
+    if (item.type === "podcast" && item.file_url) actions.append(link(`${base}${item.file_url}`, "Open audio file", "button"));
     if (item.external_link) actions.append(link(item.external_link, "Visit external work", "button button-dark"));
-    (item.documents || []).forEach((document) => actions.append(link(`${base}${document.path}`, `${document.title || "Supporting document"}`, "button")));
+    (item.documents || []).forEach((document) => actions.append(link(`${base}${document.path}`, `${document.title || "Supporting document"}`, "button button-dark")));
     if (actions.childElementCount) sidebar.append(actions);
     layout.append(content, sidebar);
     main.replaceChildren(hero, layout);
