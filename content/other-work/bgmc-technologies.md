@@ -9,11 +9,11 @@ tags: [Product development, Automation, Sales]
 
 ## Building tools for BGMC
 
-I work alongside developers to build tools for my start-up. My role includes translating technical decisions into plain English for people without a software background.
+I use Codex and Claude Code to mock up ideas for BGMC’s tools. I work with developers to build them and explain technical decisions in plain English to people without a software background.
 
 ## Working with clients
 
-I talk to events companies and health clinics about the tasks that take up their time. I use Codex and Claude Code to create mock-ups and visuals so clients can see how a proposed tool would fit into their workflow and suggest changes before we build it.
+I talk to events companies and health clinics about the tasks that take up their time. I use visuals to show clients how a proposed tool would fit into their workflow and invite them to suggest changes before we build it.
 
 ## Marketing and sales
 
