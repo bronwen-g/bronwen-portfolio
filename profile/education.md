@@ -1,3 +1,9 @@
-Add your education and qualifications here when you are ready.
+**King’s College London**
 
-- Institution — qualification or programme (years attended)
+MSc Applied Artificial Intelligence · Unconditional offer ·
+Part-time, online
+
+**University of Manchester**
+
+BA (Hons) History · First Class ·
+Modern Economic History

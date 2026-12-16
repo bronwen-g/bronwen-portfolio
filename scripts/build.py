@@ -216,11 +216,11 @@ def render_detail_page(shell: str, entry: dict, base: str, site_url: str, profil
         sidebar.append('<p class="eyebrow">TOPICS</p><div class="tag-list">' + "".join(f'<span class="tag">{html.escape(str(tag))}</span>' for tag in entry["tags"]) + "</div>")
     actions = []
     if entry.get("file_url"):
-        actions.append(f'<a class="button button-dark" href="{html.escape(base + entry["file_url"], quote=True)}" download>Download file ↗</a>')
+        actions.append(f'<a class="button button-dark" href="{html.escape(base + entry["file_url"], quote=True)}" download>Download file</a>')
     if entry.get("external_link"):
-        actions.append(f'<a class="button button-dark" href="{html.escape(entry["external_link"], quote=True)}" target="_blank" rel="noopener noreferrer">Visit external work ↗</a>')
+        actions.append(f'<a class="button button-dark" href="{html.escape(entry["external_link"], quote=True)}" target="_blank" rel="noopener noreferrer">Visit external work</a>')
     for document in entry.get("documents", []):
-        actions.append(f'<a class="button" href="{html.escape(base + document["path"], quote=True)}">{html.escape(document["title"])} ↗</a>')
+        actions.append(f'<a class="button" href="{html.escape(base + document["path"], quote=True)}">{html.escape(document["title"])}</a>')
     if actions:
         sidebar.append('<div class="detail-actions">' + "".join(actions) + "</div>")
     rendered = shell.replace("__SITE_BASE__", base).replace("__ENTRY_SLUG__", slug)

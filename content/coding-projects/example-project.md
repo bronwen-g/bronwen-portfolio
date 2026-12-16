@@ -7,7 +7,7 @@ subject: "Technical practice"
 tags: [example, template]
 featured: true
 order: 1
-published: true
+published: false
 ---
 
 ## The problem

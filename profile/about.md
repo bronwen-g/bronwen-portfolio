@@ -1,3 +1,5 @@
-Use this file for a short biography. Replace this note with your own words when ready.
+I graduated from the University of Manchester with a first-class BA (Hons) in History, specialising in Modern Economic History. For my dissertation, I studied how postwar prosperity changed what women could earn and what families expected of them at home.
 
-You might describe the questions that interest you, the experiences that shaped your perspective, and what you hope to explore next. Do not include information you do not want public.
+Private tutoring has shaped how I approach entrepreneurship. I wanted to hear directly from students about the support they needed, so I worked with the University of Manchester Students’ Union to beta test unisupport.ai.
+
+My experience in start-ups and Applied Artificial Intelligence has drawn me to questions of security and governance. I’ve received an unconditional offer to study for an MSc in Applied Artificial Intelligence at King’s College London, part-time and online.

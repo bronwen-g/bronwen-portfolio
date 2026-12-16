@@ -2,14 +2,14 @@
 
 A calm, editorial-style portfolio generated as a static website. It uses plain HTML, CSS, JavaScript, and Python's standard library: no database, paid hosting, package installation, or server is required. Each published item has a shareable page, and GitHub Actions rebuilds and deploys the site to GitHub Pages when `main` changes.
 
-The site currently contains a **clearly labelled example project** and profile prompts. They are placeholders, not claims about your education, employment, grades, or achievements. Replace them before sharing your portfolio.
+The portfolio features Bronwen Goodsmith’s research, writing and podcast. The example coding project is unpublished.
 
 ## Publish with GitHub Pages
 
 1. In this repository, open **Settings → Pages**.
 2. Under **Build and deployment**, choose **GitHub Actions** as the source.
 3. Open the **Actions** tab and allow workflows if GitHub asks. The `Build and deploy portfolio` workflow runs on commits to `main`.
-4. When it completes, your site is available at `https://bronwen-g.github.io/academic-portfolio/`.
+4. When it completes, your site is available at `https://bronwen-g.github.io/bronwen-portfolio/`.
 
 The workflow builds the files in `dist/` and deploys only that generated site. The builder detects the repository name and sets the correct base path, so links work under GitHub Pages' repository subdirectory.
 
@@ -189,14 +189,14 @@ Edit `styles.css` to change the colour tokens, typography, spacing, and responsi
 2. Add a repository **Actions variable** named `SITE_URL` with the full HTTPS origin, for example `https://portfolio.example.com`.
 3. If you need a `CNAME` file, create `CNAME` in the repository root or `assets/CNAME` with your domain. The build copies it to the deployed site; the Pages custom-domain setting can also manage this file.
 
-Setting `SITE_URL` makes the build use the domain root for asset links and canonical URLs. Remove the variable to return to the default `https://bronwen-g.github.io/academic-portfolio/` deployment path.
+Setting `SITE_URL` makes the build use the domain root for asset links and canonical URLs. Remove the variable to return to the default `https://bronwen-g.github.io/bronwen-portfolio/` deployment path.
 
 ## Build locally (optional)
 
 With Python 3.9 or later, run:
 
 ```sh
-python3 scripts/build.py --repository bronwen-g/academic-portfolio
+python3 scripts/build.py --repository bronwen-g/bronwen-portfolio
 ```
 
 The generated site is written to `dist/`. No third-party Python or JavaScript dependencies are used.

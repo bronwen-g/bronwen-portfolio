@@ -1,16 +1,16 @@
 {
-  "name": "Your Name",
-  "role": "Your field, discipline, or professional focus",
-  "kicker": "ACADEMIC WORK & CURIOSITY",
-  "intro": "Write two or three sentences introducing your interests, the questions you care about, and the kind of work you hope to do.",
-  "summary": "A considered collection of academic, creative, and technical work.",
+  "name": "Bronwen Goodsmith",
+  "role": "Modern Economic History & Applied Artificial Intelligence",
+  "kicker": "RESEARCH & WRITING",
+  "intro": "I’m a History graduate, private tutor and entrepreneur. My passion for education led me to develop unisupport.ai while studying at Manchester. I want to work in security and AI governance, helping organisations use artificial intelligence responsibly.",
+  "summary": "My work explores how economic and technological change shapes working lives.",
   "location": "",
   "email": "",
   "linkedin": "",
-  "github": "",
+  "github": "https://github.com/bronwen-g",
   "cv": "",
   "headshot": "",
-  "headshot_alt": "",
+  "headshot_alt": "Portrait of Bronwen Goodsmith",
   "social_image": "",
-  "contact_note": "For opportunities, thoughtful questions, or a conversation about shared interests."
+  "contact_note": "I’d love to hear from people working in security, AI governance or Economic History."
 }

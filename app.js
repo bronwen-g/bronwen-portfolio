@@ -95,7 +95,7 @@
         initial.replaceWith(image);
         portrait.setAttribute("aria-hidden", "false");
       }
-    } else if (initial) initial.textContent = name.trim().charAt(0).toUpperCase() || "Y";
+    } else if (initial) initial.textContent = name.split(" ").map(part => part[0]).join("").slice(0, 2);
 
     const heroLinks = document.querySelector("#hero-links");
     const contactLinks = document.querySelector("#contact-links");
@@ -106,7 +106,7 @@
     ].filter(([, href]) => href);
     profiles.forEach(([label, href]) => {
       if (heroLinks) heroLinks.append(link(href, label));
-      if (contactLinks) contactLinks.append(link(href, `${label} ↗`));
+      if (contactLinks) contactLinks.append(link(href, label));
     });
 
     const biography = document.querySelector("#about-biography");
@@ -144,7 +144,6 @@
     if (item.description) card.append(element("p", "work-description", item.description));
     const bottom = element("div", "card-bottom");
     bottom.append(tags((item.tags || []).slice(0, 4)));
-    bottom.append(link(href, "↗", "card-arrow"));
     card.append(bottom);
     return card;
   }
@@ -152,10 +151,11 @@
   function renderHome(data) {
     setProfile(data);
     const entries = Array.isArray(data.entries) ? data.entries : [];
+    document.querySelector(".archive-tools").hidden = entries.length <= 4;
     const latestSection = document.querySelector("#latest-section");
     const latestHost = document.querySelector("#latest-work");
     const featuredBlock = document.querySelector("#featured-block");
-    if (latestSection && latestHost && entries.length) {
+    if (latestSection && latestHost && entries.length > 4) {
       const latest = [...entries].sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title)).slice(0, 3);
       latest.forEach((entry) => latestHost.append(makeCard(entry)));
       latestSection.hidden = false;
@@ -206,7 +206,7 @@
       section.append(element("p", "eyebrow", "404 / NOT IN THE ARCHIVE"));
       section.append(element("h1", "", "This page is not here."));
       section.append(element("p", "", "The work may have been unpublished or removed."));
-      section.append(link(base, "Return to the portfolio ↗", "button button-dark"));
+      section.append(link(base, "Return to the portfolio", "button button-dark"));
       main.replaceChildren(section);
       return;
     }
@@ -216,7 +216,7 @@
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.content = `${item.title} — ${data.profile?.name || "Portfolio"}`;
     const hero = element("section", "detail-hero");
-    hero.append(link(`${base}#work`, "← Back to selected work", "back-link"));
+    hero.append(link(`${base}#work`, "Back to selected work", "back-link"));
     hero.append(element("p", "eyebrow", `${item.category || item.type} / ${item.subject || "Selected work"}`));
     hero.append(element("h1", "", item.title));
     if (item.description) hero.append(element("p", "detail-description", item.description));
@@ -287,9 +287,9 @@
       sidebar.append(tags(item.tags));
     }
     const actions = element("div", "detail-actions");
-    if (item.file_url) actions.append(link(`${base}${item.file_url}`, item.type === "academic-paper" ? "Download paper ↗" : "Open attached file ↗", "button button-dark"));
-    if (item.external_link) actions.append(link(item.external_link, "Visit external work ↗", "button button-dark"));
-    (item.documents || []).forEach((document) => actions.append(link(`${base}${document.path}`, `${document.title || "Supporting document"} ↗`, "button")));
+    if (item.file_url) actions.append(link(`${base}${item.file_url}`, item.type === "academic-paper" ? "Download paper" : "Open attached file", "button button-dark"));
+    if (item.external_link) actions.append(link(item.external_link, "Visit external work", "button button-dark"));
+    (item.documents || []).forEach((document) => actions.append(link(`${base}${document.path}`, `${document.title || "Supporting document"}`, "button")));
     if (actions.childElementCount) sidebar.append(actions);
     layout.append(content, sidebar);
     main.replaceChildren(hero, layout);
