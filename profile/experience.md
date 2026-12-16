@@ -13,3 +13,5 @@ As a top-level private tutor, I adapt the way I explain a subject to each studen
 [unisupport.ai](https://youtu.be/kR6OC1mVbJU?is=FFhm9ELsvqyASJYd)
 
 Alongside my History degree, I built an AI tenancy contract scanner with tailored support for international students. I conducted beta testing with the University of Manchester Students’ Union and pitched unisupport.ai to universities including Manchester Metropolitan University and the University of the Highlands and Islands.
+
+I discontinued unisupport.ai in early 2026 to focus on other projects.
