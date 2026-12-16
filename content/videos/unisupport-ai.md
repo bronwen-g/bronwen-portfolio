@@ -3,9 +3,11 @@ title: "unisupport.ai"
 date: "2025–2026"
 category: "Start-up"
 subject: "Higher education"
-description: "I developed unisupport.ai alongside my History degree and ran beta tests with the University of Manchester Students’ Union."
+description: "I built an AI tenancy contract scanner to help students understand their agreements, with features tailored to international students."
 external_link: "https://youtu.be/kR6OC1mVbJU?is=FFhm9ELsvqyASJYd"
-tags: [Beta testing, Higher education]
+tags: [Applied AI, Student housing, Beta testing]
 ---
 
-I also pitched unisupport.ai to other universities, including Manchester Metropolitan University and the University of the Highlands and Islands.
+While studying History at Manchester, I noticed that students often struggled to understand what they were agreeing to when they signed a tenancy contract. I developed unisupport.ai to scan the agreement and use AI to explain its terms in plain English. I designed features specifically for international students who might be unfamiliar with renting in the UK.
+
+I ran beta tests with the University of Manchester Students’ Union and pitched unisupport.ai to universities including Manchester Metropolitan University and the University of the Highlands and Islands.
