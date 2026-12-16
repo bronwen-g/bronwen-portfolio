@@ -260,9 +260,9 @@
         content.append(video);
       }
     }
-    if (item.type === "academic-paper" && item.file_url && /\.pdf(?:$|[?#])/i.test(item.file_url)) {
+    if (item.reader_url) {
       const frame = element("iframe", "document-frame");
-      frame.src = `${base}${item.file_url}#view=FitH`;
+      frame.src = `${base}${item.reader_url}#view=FitH`;
       frame.title = `PDF reader: ${item.title}`;
       content.append(frame);
     }
@@ -287,10 +287,15 @@
       sidebar.append(tags(item.tags));
     }
     const actions = element("div", "detail-actions");
-    if (item.file_url && item.type !== "podcast") actions.append(link(`${base}${item.file_url}`, item.type === "academic-paper" ? "Download paper" : "Open attached file", "button button-dark"));
+    if (item.file_url && item.type !== "podcast") actions.append(link(`${base}${item.file_url}`, item.reader_url === item.file_url ? "Open full PDF" : "Open attached file", "button button-dark"));
     if (item.type === "podcast" && item.file_url) actions.append(link(`${base}${item.file_url}`, "Open audio file", "button"));
     if (item.external_link) actions.append(link(item.external_link, "Visit external work", "button button-dark"));
     (item.documents || []).forEach((document) => actions.append(link(`${base}${document.path}`, `${document.title || "Supporting document"}`, "button button-dark")));
+    if (item.reader_url) {
+      const download = link(`${base}${item.reader_url}`, "Download PDF", "button");
+      download.download = "";
+      actions.append(download);
+    }
     if (actions.childElementCount) sidebar.append(actions);
     layout.append(content, sidebar);
     main.replaceChildren(hero, layout);

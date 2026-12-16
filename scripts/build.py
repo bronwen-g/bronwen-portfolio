@@ -194,9 +194,7 @@ def render_detail_page(shell: str, entry: dict, base: str, site_url: str, profil
     content = []
     if entry.get("thumbnail"):
         content.append(f'<img class="detail-thumbnail" src="{html.escape(base + entry["thumbnail"], quote=True)}" alt="{html.escape(entry.get("thumbnail_alt", ""), quote=True)}">')
-    if entry.get("type") == "academic-paper" and entry.get("file_url", "").lower().endswith(".pdf"):
-        content.append(f'<iframe class="document-frame" title="PDF reader: {title}" src="{html.escape(base + entry["file_url"], quote=True)}#view=FitH"></iframe>')
-    elif entry.get("type") in {"video", "podcast"} and entry.get("embed_url"):
+    if entry.get("type") in {"video", "podcast"} and entry.get("embed_url"):
         label = "Video" if entry["type"] == "video" else "Podcast"
         content.append(f'<iframe class="media-embed" title="{label}: {title}" src="{html.escape(entry["embed_url"], quote=True)}" loading="lazy" allowfullscreen></iframe>')
     elif entry.get("media_url") and entry.get("type") == "podcast":
@@ -205,6 +203,9 @@ def render_detail_page(shell: str, entry: dict, base: str, site_url: str, profil
     elif entry.get("media_url") and entry.get("type") == "video":
         media_url = entry["media_url"] if entry["media_url"].startswith(("http://", "https://")) else base + entry["media_url"]
         content.append(f'<video class="media-embed" controls playsinline preload="metadata" src="{html.escape(media_url, quote=True)}">Your browser does not support video playback.</video>')
+    if entry.get("reader_url"):
+        pdf = html.escape(base + entry["reader_url"], quote=True)
+        content.append(f'<iframe class="document-frame" title="PDF reader: {title}" src="{pdf}#view=FitH"></iframe>')
     if entry.get("body_html"):
         content.append(f'<div class="prose">{entry["body_html"]}</div>')
     if entry.get("transcript_html"):
@@ -217,12 +218,16 @@ def render_detail_page(shell: str, entry: dict, base: str, site_url: str, profil
     actions = []
     if entry.get("file_url") and entry["type"] == "podcast":
         actions.append(f'<a class="button" href="{html.escape(base + entry["file_url"], quote=True)}">Open audio file</a>')
+    elif entry.get("reader_url") and entry.get("file_url") == entry["reader_url"]:
+        actions.append(f'<a class="button button-dark" href="{pdf}">Open full PDF</a>')
     elif entry.get("file_url"):
         actions.append(f'<a class="button button-dark" href="{html.escape(base + entry["file_url"], quote=True)}" download>Download file</a>')
     if entry.get("external_link"):
         actions.append(f'<a class="button button-dark" href="{html.escape(entry["external_link"], quote=True)}" target="_blank" rel="noopener noreferrer">Visit external work</a>')
     for document in entry.get("documents", []):
         actions.append(f'<a class="button button-dark" href="{html.escape(base + document["path"], quote=True)}">{html.escape(document["title"])}</a>')
+    if entry.get("reader_url"):
+        actions.append(f'<a class="button" href="{pdf}" download>Download PDF</a>')
     if actions:
         sidebar.append('<div class="detail-actions">' + "".join(actions) + "</div>")
     rendered = shell.replace("__SITE_BASE__", base).replace("__ENTRY_SLUG__", slug)
@@ -351,6 +356,13 @@ def main() -> None:
             documents.append({"path": public_path(document_path), "title": parts[1].strip() if len(parts) > 1 else document_path.name})
             published_sources.add(document_path)
         entry["documents"] = documents
+        if entry_type == "academic-paper" and entry.get("file_url", "").lower().endswith(".pdf"):
+            entry["reader_url"] = entry["file_url"]
+        elif entry_type == "podcast":
+            for document in documents:
+                if document["path"].lower().endswith(".pdf"):
+                    entry["reader_url"] = document["path"]
+                    break
         if not entry["description"]:
             entry["description"] = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", entry["body_html"])).strip()[:240]
         if source.suffix.lower() == ".md" and source == metadata_path and not entry.get("file_url") and not entry["external_link"]:
