@@ -1,8 +1,10 @@
-name: Deploy portfolio to GitHub Pages
+name: Build and deploy portfolio
 
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "README.md"
   workflow_dispatch:
 
 permissions:
@@ -20,9 +22,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Build static portfolio
+        run: python3 scripts/build.py --repository "$GITHUB_REPOSITORY"
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
@@ -30,7 +36,7 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
