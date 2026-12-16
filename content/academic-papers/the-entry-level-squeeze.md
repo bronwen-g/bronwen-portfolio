@@ -1,5 +1,6 @@
 ---
 title: "The entry-level squeeze"
+date: "2026"
 category: "Article"
 subject: "Artificial intelligence"
 description: "Generative AI can draft emails, summarise documents and write simple code. Where does that leave the graduates who learn by doing those tasks?"

@@ -1,5 +1,6 @@
 ---
 title: "BGMC Technologies"
+date: "2026"
 category: "Start-up"
 subject: "Applied Artificial Intelligence"
 description: "I come up with ideas for AI tools at BGMC Technologies and work with developers to build them."

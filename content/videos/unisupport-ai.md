@@ -1,5 +1,6 @@
 ---
 title: "unisupport.ai"
+date: "2025–2026"
 category: "Start-up"
 subject: "Higher education"
 description: "I developed unisupport.ai alongside my History degree and ran beta tests with the University of Manchester Students’ Union."
