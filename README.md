@@ -23,7 +23,7 @@ The database and storage policies restrict uploads to authenticated accounts who
 
 ## Publish
 
-The included GitHub Actions workflow deploys the static site to GitHub Pages whenever `main` is updated. In the repository, open **Settings → Pages** and set the build/deployment source to **GitHub Actions**. The first deployment will publish the site at `https://bronwen-g.github.io/academic-portfolio/`.
+The included GitHub Actions workflow deploys the static site to GitHub Pages whenever `main` is updated and attempts to enable Pages automatically. If that is blocked, open **Settings → Pages** and set the build/deployment source to **GitHub Actions**. The site URL is `https://bronwen-g.github.io/academic-portfolio/`.
 
 ## Notes
 
