@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#faf9fd">
+    <meta name="theme-color" content="#ffffff">
     <meta name="description" content="Bronwen Goodsmith’s research and writing on Modern Economic History, work and Applied Artificial Intelligence.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Portfolio — __PROFILE_NAME__">
@@ -17,17 +17,14 @@
     <link rel="canonical" href="__SITE_URL__">
     <title>Portfolio — Your Name</title>
     <link rel="icon" type="image/svg+xml" href="__SITE_BASE__favicon.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="__SITE_BASE__styles.css">
+    <link rel="stylesheet" href="__SITE_BASE__styles.css?v=portfolio2">
     <script>window.SITE_BASE = "__SITE_BASE__";</script>
-    <script defer src="__SITE_BASE__app.js"></script>
+    <script defer src="__SITE_BASE__app.js?v=portfolio2"></script>
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="wordmark" data-home href="__SITE_BASE__">BRONWEN<span> / </span>GOODSMITH</a>
+      <a class="wordmark" data-home href="__SITE_BASE__">Bronwen Goodsmith</a>
       <nav aria-label="Main navigation">
         <a href="__SITE_BASE__#work">Selected work</a>
         <a href="__SITE_BASE__#about">About</a>
@@ -39,12 +36,12 @@
     <main id="main">
       <section class="hero" id="home">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span><span id="profile-kicker">RESEARCH &amp; WRITING</span></p>
-          <h1 id="hero-name">__PROFILE_NAME__<span class="period">.</span></h1>
+
+          <h1 id="hero-name">__PROFILE_NAME__</h1>
           <p class="hero-role" id="profile-role">Modern Economic History &amp; Applied Artificial Intelligence</p>
           <p class="hero-description" id="profile-intro"></p>
           <div class="hero-actions">
-            <a class="button button-dark" href="#work">Explore selected work</a>
+            <a class="button button-dark" href="#work">View my work</a>
             <a class="text-link" id="cv-link" hidden>Download CV</a>
           </div>
 
@@ -56,55 +53,53 @@
 
       <section class="latest-section" id="latest-section" hidden>
         <div class="section-heading">
-          <div><p class="eyebrow">RECENTLY PUBLISHED</p><h2>Latest work</h2></div>
+          <div><h2>Latest work</h2></div>
           <a class="text-link" href="#work">Browse the full archive</a>
         </div>
-        <div class="latest-grid" id="latest-work"></div>
+        <div class="work-list" id="latest-work"></div>
       </section>
 
       <section class="content-section work-section" id="work">
         <div class="section-heading">
-          <div><p class="eyebrow">01 / THE ARCHIVE</p><h2>Selected work</h2></div>
-          <p class="section-note">My start-up, dissertation, articles and podcast.</p>
+          <h2>Selected work</h2>
         </div>
         <div class="archive-tools">
           <label class="search-wrap"><span class="sr-only">Search all published work</span><input id="work-search" type="search" placeholder="Search the archive…" autocomplete="off"></label>
           <label class="filter-label">Subject <select id="subject-filter"><option value="">All subjects</option></select></label>
           <label class="filter-label">Year <select id="year-filter"><option value="">All years</option></select></label>
           <label class="filter-label">Format <select id="type-filter"><option value="">All formats</option></select></label>
-          <span class="archive-count" id="work-count">LOADING</span>
+          <span class="archive-count" id="work-count">Loading</span>
         </div>
         <div class="featured-block" id="featured-block" hidden>
-          <p class="eyebrow">FEATURED</p>
-          <div class="featured-grid" id="featured-work" aria-live="polite"></div>
+          <h3>Featured work</h3>
+          <div class="work-list" id="featured-work" aria-live="polite"></div>
         </div>
-        <div class="work-grid" id="work-list" aria-live="polite"><p class="empty-state">Opening the archive…</p></div>
+        <div class="work-list" id="work-list" aria-live="polite"><p class="empty-state">Opening the archive…</p></div>
       </section>
 
       <section class="about-section" id="about">
-        <div class="about-index"><p class="eyebrow">02 / ABOUT</p><span>THE PERSON BEHIND THE WORK</span></div>
         <div class="about-copy">
-          <h2>From Economic History <em>to Applied Artificial Intelligence.</em></h2>
+          <h2>About me</h2>
           <div id="about-biography" class="prose"><p></p></div>
           <div class="profile-sections" id="profile-sections"></div>
         </div>
         <aside class="about-aside">
-          <div class="aside-block" id="education-block"><p class="eyebrow">EDUCATION</p><div id="education-content" class="prose"></div></div>
-          <div class="aside-block" id="experience-block"><p class="eyebrow">EXPERIENCE</p><div id="experience-content" class="prose"></div></div>
-          <div class="aside-block" id="skills-block"><p class="eyebrow">SKILLS &amp; TOOLS</p><div id="skills-content" class="prose"></div></div>
+          <div class="aside-block" id="education-block"><h3>Education</h3><div id="education-content" class="prose"></div></div>
+          <div class="aside-block" id="experience-block"><h3>Experience</h3><div id="experience-content" class="prose"></div></div>
+          <div class="aside-block" id="skills-block"><h3>Skills and tools</h3><div id="skills-content" class="prose"></div></div>
         </aside>
       </section>
 
       <section class="contact-section" id="contact">
-        <div><p class="eyebrow">03 / CORRESPONDENCE</p><h2>Get in <em>touch.</em></h2></div>
+        <h2>Get in touch</h2>
         <div class="contact-copy"><p id="contact-note">For opportunities, thoughtful questions, or a conversation about shared interests.</p><div class="contact-links" id="contact-links"></div></div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a class="wordmark" data-home href="__SITE_BASE__">BRONWEN<span> / </span>GOODSMITH</a>
-      <span>HISTORY &amp; APPLIED ARTIFICIAL INTELLIGENCE</span>
-      <a data-home href="__SITE_BASE__">Back to the beginning</a>
+      <a class="wordmark" data-home href="__SITE_BASE__">Bronwen Goodsmith</a>
+
+      <a href="#top">Back to top</a>
     </footer>
   </body>
 </html>

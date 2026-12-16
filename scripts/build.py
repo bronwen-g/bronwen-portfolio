@@ -214,7 +214,7 @@ def render_detail_page(shell: str, entry: dict, base: str, site_url: str, profil
         content.append('<p class="empty-state">Add a description or supporting content in this entry’s Markdown file.</p>')
     sidebar = []
     if entry.get("tags"):
-        sidebar.append('<p class="eyebrow">TOPICS</p><div class="tag-list">' + "".join(f'<span class="tag">{html.escape(str(tag))}</span>' for tag in entry["tags"]) + "</div>")
+        sidebar.append('<h2>Topics</h2><div class="tag-list">' + "".join(f'<span class="tag">{html.escape(str(tag))}</span>' for tag in entry["tags"]) + "</div>")
     actions = []
     if entry.get("file_url") and entry["type"] == "podcast":
         actions.append(f'<a class="button" href="{html.escape(base + entry["file_url"], quote=True)}">Open audio file</a>')

@@ -67,14 +67,9 @@
       if (target && value) target.textContent = value;
     };
     const name = profile.name || "Your Name";
-    const heroName = document.querySelector("#hero-name");
-    if (heroName?.querySelector(".period")) heroName.firstChild.textContent = name;
-    else if (heroName) heroName.textContent = name;
+    setText("#hero-name", name);
     setText("#profile-role", profile.role || "Your field, discipline, or professional focus");
     setText("#profile-intro", profile.intro || "Add a short professional introduction in profile/profile.json.");
-    setText("#profile-kicker", profile.kicker || "ACADEMIC WORK & CURIOSITY");
-    setText("#profile-summary", profile.summary || "A considered collection of academic, creative, and technical work.");
-    setText("#hero-location", profile.location || "A PERSONAL ARCHIVE");
     setText("#contact-note", profile.contact_note || "For opportunities, thoughtful questions, or a conversation about shared interests.");
     document.title = `${name} — Portfolio`;
 
@@ -131,21 +126,15 @@
     }
   }
 
-  function makeCard(item, featured = false) {
-    const card = element("article", featured ? "featured-card" : "work-card");
-    const href = `${base}work/${encodeURIComponent(item.slug)}/`;
-    const top = element("div", "card-top");
-    top.append(element("span", "work-category", item.category || item.type));
-    top.append(element("span", "work-date", item.date || ""));
-    card.append(top);
+  function workRow(item) {
+    const row = element("article", "work-row");
     const heading = element("h3");
-    heading.append(link(href, item.title));
-    card.append(heading);
-    if (item.description) card.append(element("p", "work-description", item.description));
-    const bottom = element("div", "card-bottom");
-    bottom.append(tags((item.tags || []).slice(0, 4)));
-    card.append(bottom);
-    return card;
+    heading.append(link(`${base}work/${encodeURIComponent(item.slug)}/`, item.title));
+    row.append(heading);
+    row.append(element("p", "work-category", item.category || item.type));
+    row.append(element("p", "work-description", item.description || ""));
+    if (item.date) row.append(element("span", "work-date", item.date));
+    return row;
   }
 
   function renderHome(data) {
@@ -157,7 +146,7 @@
     const featuredBlock = document.querySelector("#featured-block");
     if (latestSection && latestHost && entries.length > 4) {
       const latest = [...entries].sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title)).slice(0, 3);
-      latest.forEach((entry) => latestHost.append(makeCard(entry)));
+      latest.forEach((entry) => latestHost.append(workRow(entry)));
       latestSection.hidden = false;
     }
     const featuredHost = document.querySelector("#featured-work");
@@ -186,10 +175,10 @@
       document.querySelector("#work-list").replaceChildren();
       const featuredEntries = visible.filter((entry) => entry.featured).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
       const otherEntries = visible.filter((entry) => !entry.featured).sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title));
-      featuredEntries.forEach((entry) => featuredHost.append(makeCard(entry, true)));
+      featuredEntries.forEach((entry) => featuredHost.append(workRow(entry)));
       featuredBlock.hidden = featuredEntries.length === 0;
       const list = document.querySelector("#work-list");
-      otherEntries.forEach((entry) => list.append(makeCard(entry)));
+      otherEntries.forEach((entry) => list.append(workRow(entry)));
       if (!visible.length) list.append(element("p", "empty-state", entries.length ? "No work matches these filters." : "Nothing has been published yet. Add work in the content folders to begin."));
     };
     [search, subject, year, type].forEach((control) => control.addEventListener("input", render));
@@ -203,7 +192,6 @@
     const main = document.querySelector("#detail-page");
     if (!item) {
       const section = element("section", "not-found");
-      section.append(element("p", "eyebrow", "404 / NOT IN THE ARCHIVE"));
       section.append(element("h1", "", "This page is not here."));
       section.append(element("p", "", "The work may have been unpublished or removed."));
       section.append(link(base, "Return to the portfolio", "button button-dark"));
@@ -217,11 +205,10 @@
     if (ogTitle) ogTitle.content = `${item.title} — ${data.profile?.name || "Portfolio"}`;
     const hero = element("section", "detail-hero");
     hero.append(link(`${base}#work`, "Back to selected work", "back-link"));
-    hero.append(element("p", "eyebrow", `${item.category || item.type} / ${item.subject || "Selected work"}`));
     hero.append(element("h1", "", item.title));
     if (item.description) hero.append(element("p", "detail-description", item.description));
     const metadata = element("div", "detail-meta");
-    [item.date, item.institution, item.grade ? `Grade: ${item.grade}` : ""].filter(Boolean).forEach((value) => metadata.append(element("span", "", value)));
+    [item.category, item.subject, item.date, item.institution, item.grade ? `Grade: ${item.grade}` : ""].filter(Boolean).forEach((value) => metadata.append(element("span", "", value)));
     hero.append(metadata);
 
     const layout = element("section", "detail-layout");
@@ -283,8 +270,7 @@
 
     const sidebar = element("aside", "detail-sidebar");
     if ((item.tags || []).length) {
-      sidebar.append(element("p", "eyebrow", "TOPICS"));
-      sidebar.append(tags(item.tags));
+      sidebar.append(element("h2", "", "Topics"), tags(item.tags));
     }
     const actions = element("div", "detail-actions");
     if (item.file_url && item.type !== "podcast") actions.append(link(`${base}${item.file_url}`, item.reader_url === item.file_url ? "Open full PDF" : "Open attached file", "button button-dark"));
